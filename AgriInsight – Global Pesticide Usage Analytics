@@ -1,0 +1,27 @@
+
+import pandas as pd
+import os
+
+# Get the current working directory
+BASE_DIR = os.getcwd()
+
+# Load both datasets
+pesticides = pd.read_csv(
+    os.path.join(BASE_DIR, "pesticides_cleaned.csv")
+)
+
+analytical = pd.read_csv(
+    os.path.join(BASE_DIR, "final_analytical_dataset.csv")
+)
+
+# Inspect the cleaned dataset
+print("\n===== PESTICIDES CLEANED DATA =====")
+print("Shape:", pesticides.shape)
+print("Columns:", pesticides.columns.tolist())
+display(pesticides.head())
+
+# Inspect the analytical dataset
+print("\n===== FINAL ANALYTICAL DATASET =====")
+print("Shape:", analytical.shape)
+print("Columns:", analytical.columns.tolist())
+display(analytical.head())
